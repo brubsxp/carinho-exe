@@ -60,6 +60,7 @@ function drag(w) {
     });
 
     bar.addEventListener("pointerdown", function (e) {
+        if (e.target.closest(".x")) return;
         on = true;
 
         sx = e.clientX;
