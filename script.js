@@ -1,0 +1,481 @@
+
+var NAME = "meu amor"; // Troque pelo nome/apelido dela
+
+var z = 10;
+var n = 0;
+
+var msgs = [
+    "você é a pessoa mais especial do meu mundo 💖",
+    "se hoje (ou ontem, caso você esteja vendo no dia seguinte) foi difícil, tudo bem. eu estou aqui com você.",
+    "respira fundo. em breve vou poder te dar muitos carinhos me te confortar ✨",
+    "eu te amo feito chama ardente.",
+    "um gatinho virtual está mandando um abraço apertado 🐱🫂",
+    "seu sorriso deixa tudo mais bonito. quero ver ele logo!",
+    "não precisa estar bem o tempo todo. te amo do mesmo jeito 🌙"
+];
+
+var cats = ["🐱", "😺", "😻", "🐈", "😽", "🐈‍⬛"];
+
+var pos = [
+    [16, 20],
+    [40, 140],
+    [24, 260],
+    [60, 60]
+];
+
+function win(title, html, x, y) {
+    var w = document.createElement("div");
+
+    w.className = "win";
+    w.style.left = x + "px";
+    w.style.top = y + "px";
+    w.style.zIndex = ++z;
+
+    w.innerHTML =
+        '<div class="bar">' +
+            '<span>' + title + '</span>' +
+            '<button class="x">×</button>' +
+        '</div>' +
+        '<div class="body">' + html + '</div>';
+
+    document.body.appendChild(w);
+
+    w.querySelector(".x").onclick = function () {
+        w.remove();
+    };
+
+    drag(w);
+
+    return w;
+}
+
+function drag(w) {
+    var bar = w.querySelector(".bar");
+
+    var sx, sy, ox, oy;
+    var on = false;
+
+    w.addEventListener("pointerdown", function () {
+        w.style.zIndex = ++z;
+    });
+
+    bar.addEventListener("pointerdown", function (e) {
+        on = true;
+
+        sx = e.clientX;
+        sy = e.clientY;
+
+        ox = w.offsetLeft;
+        oy = w.offsetTop;
+
+        bar.setPointerCapture(e.pointerId);
+    });
+
+    bar.addEventListener("pointermove", function (e) {
+        if (!on) return;
+
+        w.style.left = (ox + e.clientX - sx) + "px";
+        w.style.top = (oy + e.clientY - sy) + "px";
+    });
+
+    bar.addEventListener("pointerup", function () {
+        on = false;
+    });
+}
+
+function hearts(x, y) {
+    ["💗", "✨", "🐾", "💖"].forEach(function (h, i) {
+        var f = document.createElement("div");
+
+        f.className = "float";
+        f.textContent = h;
+
+        f.style.left = (x + i * 18 - 30) + "px";
+        f.style.top = y + "px";
+
+        document.body.appendChild(f);
+
+        setTimeout(function () {
+            f.remove();
+        }, 1600);
+    });
+}
+
+function welcome() {
+    win(
+        "bem-vinda.exe",
+        '<div class="cat">🐱</div>' +
+        '<p>Oi, <b>' + NAME + '</b>! preparei umas janelinhas fofas pra você. pode arrastar, clicar e bagunçar tudo.</p>' +
+        '<button class="b" id="b1">abrir carinho</button>',
+        16,
+        24
+    );
+
+    document.getElementById("b1").onclick = function () {
+        carinho();
+        msg();
+    };
+}
+
+var AC = null;
+
+function purr() {
+    try {
+        AC = AC || new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+        if (AC.state === "suspended") {
+            AC.resume();
+        }
+
+        var t = AC.currentTime;
+        var d = 1.4;
+        var len = AC.sampleRate * d;
+
+        var buf = AC.createBuffer(1, len, AC.sampleRate);
+        var a = buf.getChannelData(0);
+
+        var last = 0;
+
+        for (var i = 0; i < len; i++) {
+            var wn = Math.random() * 2 - 1;
+
+            last = (last + 0.04 * wn) / 1.04;
+            a[i] = last * 8;
+        }
+
+        var src = AC.createBufferSource();
+        src.buffer = buf;
+
+        var lp = AC.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 260;
+
+        var g = AC.createGain();
+        g.gain.value = 0;
+
+        var lfo = AC.createOscillator();
+        lfo.frequency.value = 24;
+
+        var lg = AC.createGain();
+        lg.gain.value = 0.35;
+
+        var env = AC.createGain();
+
+        env.gain.setValueAtTime(0, t);
+        env.gain.linearRampToValueAtTime(0.9, t + 0.25);
+        env.gain.linearRampToValueAtTime(0, t + d);
+
+        g.gain.value = 0.5;
+
+        lfo.connect(lg);
+        lg.connect(g.gain);
+
+        src.connect(lp);
+        lp.connect(g);
+        g.connect(env);
+        env.connect(AC.destination);
+
+        src.start(t);
+        lfo.start(t);
+        lfo.stop(t + d);
+
+    } catch (e) {}
+}
+
+function carinho() {
+    var c = 0;
+
+    var w = win(
+        "gatinho.exe",
+        '<div class="cat" id="gt">😺</div>' +
+        '<p>faça carinho no gatinho!<br>' +
+        '<b id="ron">0</b> ronronados 💕</p>',
+        40,
+        170
+    );
+
+    var cat = w.querySelector("#gt");
+
+    cat.onclick = function (e) {
+        purr();
+
+        c++;
+
+        w.querySelector("#ron").textContent = c;
+        cat.textContent = cats[c % cats.length];
+
+        hearts(e.clientX, e.clientY);
+
+        if (c == 10) {
+            msg("uau, 10 carinhos! o gatinho te ama 😻 (calma babi não fica com ciúmes)");
+        }
+    };
+}
+
+function msg(t) {
+    var p = pos[n++ % pos.length];
+
+    var m = t || msgs[
+        Math.floor(Math.random() * msgs.length)
+    ];
+
+    win(
+        "mensagem.txt",
+        '<div class="cat" style="font-size:44px">' +
+            cats[n % cats.length] +
+        '</div>' +
+        '<p>' + m + '</p>' +
+        '<button class="b">fofo, fechar</button>',
+        p[0] + n * 6 % 40,
+        p[1] + n * 8 % 60
+    )
+    .querySelector(".b").onclick = function (e) {
+        e.target.closest(".win").remove();
+    };
+}
+
+function erro() {
+    var w = win(
+        "⚠ erro.exe",
+        '<div class="cat" style="font-size:44px">😿</div>' +
+        '<p><b>erro identificado:</b> notamos que você está triste.<br>' +
+        'escolha uma solução:</p>' +
+
+        '<button class="b" id="e1">🤗 receber abraço</button>' +
+        '<button class="b" id="e2">😺 ver gatinho</button>' +
+        '<button class="b" id="e3">💌 ler mensagem</button>' +
+        '<button class="b" id="e4">✨ já estou melhor</button>',
+        30,
+        90
+    );
+
+    w.querySelector("#e1").onclick = function (e) {
+        hearts(e.clientX, e.clientY);
+
+        msg(
+            "abraço enviado! 🤗 bem apertadinho, sem pressa de soltar."
+        );
+    };
+
+    w.querySelector("#e3").onclick = function () {
+        msg();
+    };
+
+    w.querySelector("#e4").onclick = function () {
+        w.remove();
+
+        msg(
+            "erro resolvido! 🎉 sistema 100% fofo de novo."
+        );
+    };
+
+    w.querySelector("#e2").onclick = function () {
+        carinho();
+    };
+}
+
+function vales() {
+    var l = [
+        "🤗 vale 1 abraço apertado",
+        "🎬 vale 1 filme no cinema",
+        "🍫 vale 1 chocolate surpresa",
+        "💆 vale 1 massagem nos pé (do meu jeitinho ok kakakakak)",
+        "🍕 vale escolher onde quer beijinhos",
+        "📞 vale 1 ligação só pra mimar"
+    ];
+
+    var h = l.map(function (v) {
+        return '<button class="b" style="display:block;width:100%">' +
+            v +
+        '</button>';
+    }).join("");
+
+    var w = win(
+        "cupons.exe",
+        '<p>toque para resgatar:</p>' + h,
+        50,
+        100
+    );
+
+    w.querySelectorAll("button.b").forEach(function (b) {
+        b.onclick = function (e) {
+            b.textContent = "✅ resgatado! me cobra quando eu for em sp 💌";
+            b.disabled = true;
+
+            hearts(e.clientX, e.clientY);
+        };
+    });
+}
+
+function amor() {
+    var p = 40;
+
+    var w = win(
+        "medidor.exe",
+        '<p>nível de amor</p>' +
+
+        '<div style="border:2px solid var(--edge);border-radius:8px;height:22px;overflow:hidden;background:#fff">' +
+            '<div class="fill" style="height:100%;width:40%;background:linear-gradient(90deg,#ff7eb6,#b28cff);transition:width .3s"></div>' +
+        '</div>' +
+
+        '<p class="pc"><b>40%</b></p>' +
+        '<button class="b">aumentar 💗</button>',
+        60,
+        120
+    );
+
+    var f = w.querySelector(".fill");
+    var pc = w.querySelector(".pc");
+
+    w.querySelector(".b").onclick = function (e) {
+        p += 15;
+
+        hearts(e.clientX, e.clientY);
+
+        if (p < 100) {
+            f.style.width = p + "%";
+            pc.innerHTML = "<b>" + p + "%</b>";
+        } else {
+            f.style.width = "100%";
+
+            pc.innerHTML =
+                "<b>100%... e continua aumentando ♾️💖</b>";
+        }
+    };
+}
+
+function caca() {
+    var s = 0;
+
+    var w = win(
+        "caça-gatinhos.exe",
+        '<p>pegue os gatinhos! <b class="sc">0</b>/10</p>' +
+        '<div class="ar" style="position:relative;height:170px;border:2px dashed var(--edge);border-radius:8px;overflow:hidden"></div>',
+        20,
+        80
+    );
+
+    var ar = w.querySelector(".ar");
+    var sc = w.querySelector(".sc");
+
+    var iv = setInterval(function () {
+        if (!document.body.contains(w)) {
+            clearInterval(iv);
+            return;
+        }
+
+        var c = document.createElement("span");
+
+        c.textContent = cats[
+            Math.floor(Math.random() * cats.length)
+        ];
+
+        c.style.cssText =
+            "position:absolute;font-size:34px;cursor:pointer;left:" +
+            Math.random() * 80 + "%;top:" +
+            Math.random() * 70 + "%";
+
+        c.onpointerdown = function (e) {
+            e.stopPropagation();
+
+            c.remove();
+
+            s++;
+            sc.textContent = s;
+
+            hearts(e.clientX, e.clientY);
+
+            if (s == 10) {
+                clearInterval(iv);
+
+                msg(
+                    "você pegou todos os gatinhos! prêmio: um abraço virtual 🐱💕"
+                );
+            }
+        };
+
+        ar.appendChild(c);
+
+        setTimeout(function () {
+            c.remove();
+        }, 1500);
+
+    }, 700);
+}
+
+
+var items = [
+    ["💌 mensagem fofa", msg],
+    ["😺 fazer carinho", carinho],
+    ["🎟️ cupons de carinho", vales],
+    ["💗 medidor de amor", amor],
+    ["🎮 caça-gatinhos", caca],
+    ["⚠ erro identificado", erro]
+];
+
+var menu = document.createElement("div");
+menu.className = "menu";
+
+items.forEach(function (it) {
+    var b = document.createElement("button");
+
+    b.className = "b";
+    b.textContent = it[0];
+
+    b.onclick = function () {
+        menu.style.display = "none";
+        it[1]();
+    };
+
+    menu.appendChild(b);
+});
+
+document.body.appendChild(menu);
+
+
+document.getElementById("novo").onclick = function () {
+    menu.style.display =
+        menu.style.display == "flex" ? "none" : "flex";
+};
+
+document.addEventListener("pointerdown", function (e) {
+    if (e.target.id != "novo" && !menu.contains(e.target)) {
+        menu.style.display = "none";
+    }
+});
+
+var st = document.getElementById("stars");
+
+for (var i = 0; i < 24; i++) {
+    var s = document.createElement("span");
+
+    s.textContent = ["✦", "♡", "✧", "🐾"][i % 4];
+
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = Math.random() * 3 + "s";
+
+    st.appendChild(s);
+}
+
+
+function tick() {
+    var d = new Date();
+
+    document.getElementById("clock").textContent =
+        "♡ " +
+        ("0" + d.getHours()).slice(-2) +
+        ":" +
+        ("0" + d.getMinutes()).slice(-2);
+}
+
+tick();
+
+setInterval(tick, 30000);
+
+welcome();
+
+setTimeout(erro, 1200);
