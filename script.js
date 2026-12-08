@@ -459,14 +459,16 @@ function mensagens() {
 
 function cartinha() {
   var texto =
-    "fiz esse site só pra você se sentir melhor. espero que goste, eu amo você"; 
+    "talvez eu não consiga estar pertinho de você o tempo todo, te abraçar quando precisar ou segurar sua mão nos dias ruins, mas quero que você nunca esqueça que eu tô com você, mesmo de longe. " +
+    "mesmo que a distância não me permita cuidar de você da maneira que eu gostaria, quero sempre encontrar jeitos de demonstrar meu carinho, te fazer sorrir, deixar seu dia um pouquinho mais leve e lembrar que você tem alguém aqui que pensa em você e quer te ver bem.\n\n" +
+    "espero que, mesmo através de uma tela, você consiga sentir todo o amor que tenho por você.\n\n" +
+    "fiz esse site só pra você se sentir melhor. espero que goste. 💖";
 
   var letras = Array.from(texto);
 
   var w = win(
     "cartinha.txt",
-    '<p class="carta" style="white-space:pre-wrap;text-align:left;min-height:150px;margin:0"></p>' +
-    '<button class="b pular">Pular ⏭</button>',
+    '<p class="carta" style="white-space:pre-wrap;text-align:left;margin:0"></p>',
     30, 60
   );
 
@@ -481,12 +483,7 @@ function cartinha() {
     k++;
     el.textContent = letras.slice(0, k).join("");
     if (k >= letras.length) clearInterval(iv);
-  }, 45);
-
-  w.querySelector(".pular").onclick = function () {
-    clearInterval(iv);
-    el.textContent = texto;
-  };
+  }, 20);
 }
 
 var items = [
