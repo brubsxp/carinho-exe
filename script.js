@@ -598,4 +598,4 @@ setInterval(tick, 30000);
 
 welcome();
 
-setTimeout(erro, 1200);
+setTimeout(erro, 300);
