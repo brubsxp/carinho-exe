@@ -279,17 +279,17 @@ function erro() {
 
 function vales() {
     var l = [
-        "🤗 vale 1 abraço apertado",
-        "🎬 vale 1 filme no cinema",
-        "🍫 vale 1 chocolate surpresa",
-        "💆 vale 1 massagem nos pé (do meu jeitinho ok kakakakak)",
-        "🍕 vale escolher onde quer beijinhos",
-        "📞 vale 1 ligação só pra mimar"
+        ["🤗 vale 1 abraço apertado", "✅ resgatado! me cobra quando eu for em sp 💌"],
+        ["🎬 vale 1 filme no cinema", "✅ resgatado! me cobra quando eu for em sp 💌"],
+        ["🍫 vale 1 chocolate surpresa", "✅ resgatado! chocolate virtual entregue 🍫💕"],
+        ["💆 vale 1 massagem nos pés (do meu jeitinho ok kakakakak)", "✅ resgatado! me cobra quando eu for em sp 💌"],
+        ["💋 vale escolher onde quer beijinhos", "✅ resgatado! me cobra quando eu for em sp 💌"],
+        ["📞 vale 1 ligação só pra mimar", "✅ resgatado! é só me falar o dia que eu ligo 💕"]
     ];
 
-    var h = l.map(function (v) {
-        return '<button class="b" style="display:block;width:100%">' +
-            v +
+    var h = l.map(function (v, i) {
+        return '<button class="b" data-i="' + i + '" style="display:block;width:100%">' +
+            v[0] +
         '</button>';
     }).join("");
 
@@ -302,7 +302,7 @@ function vales() {
 
     w.querySelectorAll("button.b").forEach(function (b) {
         b.onclick = function (e) {
-            b.textContent = "✅ resgatado! me cobra quando eu for em sp 💌";
+            b.textContent = l[b.dataset.i][1];
             b.disabled = true;
 
             hearts(e.clientX, e.clientY);
