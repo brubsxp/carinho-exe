@@ -277,6 +277,44 @@ function erro() {
     };
 }
 
+function chuvaChocolate() {
+    var doces = ["🍫", "🍬", "🍭", "💖"];
+
+    for (var i = 0; i < 25; i++) {
+        var c = document.createElement("div");
+        c.textContent = doces[i % doces.length];
+        c.style.cssText =
+            "position:fixed;top:-50px;pointer-events:none;z-index:10001;" +
+            "font-size:" + (24 + Math.random() * 20) + "px;" +
+            "left:" + Math.random() * 100 + "vw";
+        document.body.appendChild(c);
+
+        c.animate(
+            [
+                { transform: "translateY(0) rotate(0deg)" },
+                { transform: "translateY(110vh) rotate(" + (Math.random() * 360) + "deg)" }
+            ],
+            { duration: 1800 + Math.random() * 1200, delay: Math.random() * 600, easing: "ease-in", fill: "forwards" }
+        ).onfinish = (function (el) { return function () { el.remove(); }; })(c);
+    }
+
+    var big = document.createElement("div");
+    big.textContent = "🍫";
+    big.style.cssText =
+        "position:fixed;left:50%;top:50%;font-size:120px;pointer-events:none;z-index:10002;";
+    document.body.appendChild(big);
+
+    big.animate(
+        [
+            { transform: "translate(-50%,-50%) scale(0)", opacity: 0 },
+            { transform: "translate(-50%,-50%) scale(1.3)", opacity: 1, offset: 0.3 },
+            { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.6 },
+            { transform: "translate(-50%,-50%) scale(1.5)", opacity: 0 }
+        ],
+        { duration: 2000, easing: "ease-out", fill: "forwards" }
+    ).onfinish = function () { big.remove(); };
+}
+
 function vales() {
     var l = [
         ["🤗 vale 1 abraço apertado", "✅ resgatado! me cobra quando eu for em sp 💌"],
@@ -306,6 +344,9 @@ function vales() {
             b.disabled = true;
 
             hearts(e.clientX, e.clientY);
+                if (l[b.dataset.i][0].indexOf("chocolate") !== -1) {
+                chuvaChocolate();
+            }
         };
     });
 }
