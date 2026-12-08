@@ -106,7 +106,7 @@ function welcome() {
     win(
         "bem-vinda.exe",
         '<div class="cat">🐱</div>' +
-        '<p>Oi, <b>' + NAME + '</b>! preparei umas janelinhas fofas pra você. pode arrastar, clicar e bagunçar tudo.</p>' +
+        '<p>oi, <b>' + NAME + '</b>! preparei umas janelinhas fofas pra você. pode arrastar, clicar, entrar no menu e bagunçar tudo.</p>' +
         '<button class="b" id="b1">abrir carinho</button>',
         16,
         24
