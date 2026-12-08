@@ -1,17 +1,17 @@
 
-var NAME = "meu amor"; // Troque pelo nome/apelido dela
-
+var NAME = "meu amor";
 var z = 10;
 var n = 0;
 
 var msgs = [
-    "você é a pessoa mais especial do meu mundo 💖",
+    "você é a pessoa mais especial do meu mundo.",
     "se hoje (ou ontem, caso você esteja vendo no dia seguinte) foi difícil, tudo bem. eu estou aqui com você.",
-    "respira fundo. em breve vou poder te dar muitos carinhos me te confortar ✨",
+    "respira fundo. em breve vou poder te dar muitos carinhos e te confortar.",
     "eu te amo feito chama ardente.",
-    "um gatinho virtual está mandando um abraço apertado 🐱🫂",
-    "seu sorriso deixa tudo mais bonito. quero ver ele logo!",
-    "não precisa estar bem o tempo todo. te amo do mesmo jeito 🌙"
+    "um gatinho virtual está mandando um abraço apertado.",
+    "seu sorriso deixa tudo mais bonito. quero ver ele logo.",
+    "não precisa estar bem o tempo todo. te amo do mesmo jeito.",
+    "você é a pessoa mais incrível que eu conheço. e eu tenho sorte de ter você.",
 ];
 
 var cats = ["🐱", "😺", "😻", "🐈", "😽", "🐈‍⬛"];
@@ -247,7 +247,7 @@ function erro() {
 
         '<button class="b" id="e1">🤗 receber abraço</button>' +
         '<button class="b" id="e2">😺 ver gatinho</button>' +
-        '<button class="b" id="e3">💌 ler mensagem</button>' +
+        '<button class="b" id="e3">💌 ler mensagens</button>' +
         '<button class="b" id="e4">✨ já estou melhor</button>',
         30,
         90
@@ -262,7 +262,7 @@ function erro() {
     };
 
     w.querySelector("#e3").onclick = function () {
-        msg();
+        mensagens();
     };
 
     w.querySelector("#e4").onclick = function () {
@@ -407,9 +407,59 @@ function caca() {
     }, 700);
 }
 
+var mw = null;
+
+function mensagens() {
+  if (mw && document.body.contains(mw)) {
+    mw.style.zIndex = ++z;
+    return;
+  }
+
+  var i = Math.floor(Math.random() * msgs.length);
+
+  mw = win(
+    "mensagens.txt",
+    '<p class="cnt"></p>' +
+    '<div class="cat" style="font-size:44px">💌</div>' +
+    '<p class="txt"></p>' +
+    '<button class="b prev">◀ Anterior</button>' +
+    '<button class="b next">Próxima ▶</button>' +
+    '<button class="b rnd">🎲 Sortear</button>',
+    20, 60
+  );
+
+  var cnt = mw.querySelector(".cnt");
+  var txt = mw.querySelector(".txt");
+
+  function show() {
+    cnt.innerHTML = "<b>Mensagem " + (i + 1) + " de " + msgs.length + "</b>";
+    txt.textContent = msgs[i];
+  }
+
+  mw.querySelector(".prev").onclick = function () {
+    i = (i - 1 + msgs.length) % msgs.length;
+    show();
+  };
+
+  mw.querySelector(".next").onclick = function () {
+    i = (i + 1) % msgs.length;
+    show();
+  };
+
+  mw.querySelector(".rnd").onclick = function () {
+    var j;
+    do {
+      j = Math.floor(Math.random() * msgs.length);
+    } while (j === i && msgs.length > 1);
+    i = j;
+    show();
+  };
+
+  show();
+}
 
 var items = [
-    ["💌 mensagem fofa", msg],
+    ["💌 mensagens fofas", msg],
     ["😺 fazer carinho", carinho],
     ["🎟️ cupons de carinho", vales],
     ["💗 medidor de amor", amor],
