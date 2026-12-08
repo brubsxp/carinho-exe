@@ -31,7 +31,7 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-family: "Kode Mono", monospace, sans-serif;
   color: var(--ink);
 }
 
@@ -123,6 +123,7 @@ button.b {
   font-weight: bold;
   cursor: pointer;
   font-size: 14px;
+  font-family: "Kode Mono", monospace, sans-serif;
 }
 
 button.b:active {
