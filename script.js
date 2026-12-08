@@ -113,8 +113,7 @@ function welcome() {
     );
 
     document.getElementById("b1").onclick = function () {
-        carinho();
-        msg();
+        cartinha();
     };
 }
 
@@ -456,6 +455,38 @@ function mensagens() {
   };
 
   show();
+}
+
+function cartinha() {
+  var texto =
+    "fiz esse site só pra você se sentir melhor. espero que goste, eu amo você"; 
+
+  var letras = Array.from(texto);
+
+  var w = win(
+    "cartinha.txt",
+    '<p class="carta" style="white-space:pre-wrap;text-align:left;min-height:150px;margin:0"></p>' +
+    '<button class="b pular">Pular ⏭</button>',
+    30, 60
+  );
+
+  var el = w.querySelector(".carta");
+  var k = 0;
+
+  var iv = setInterval(function () {
+    if (!document.body.contains(w)) {
+      clearInterval(iv);
+      return;
+    }
+    k++;
+    el.textContent = letras.slice(0, k).join("");
+    if (k >= letras.length) clearInterval(iv);
+  }, 45);
+
+  w.querySelector(".pular").onclick = function () {
+    clearInterval(iv);
+    el.textContent = texto;
+  };
 }
 
 var items = [
